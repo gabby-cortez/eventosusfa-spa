@@ -1,80 +1,65 @@
-/* Ajustes para la SPA */
-.encabezado {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: 0.5rem 1rem;
-  margin-bottom: 1rem;
-}
-
+/* Navegación, botones y página de detalle */
 .encabezado nav {
+  display: flex;
+  gap: 1rem;
+}
+
+.enlace {
   padding: 0;
-  border: 0;
   background: none;
-}
-
-.inicio {
-  text-align: center;
-  padding: 2rem 1rem;
-  margin-block: 1rem 2rem;
-  border-radius: 0.75rem;
-  border: 1px solid var(--borde);
-  background: linear-gradient(135deg, #fbcfe8, #ede9fe);
-}
-
-.inicio h1 {
-  margin-top: 0;
-}
-
-.inicio p {
-  margin-bottom: 0;
-  font-size: 1.125rem;
-  color: var(--texto-suave);
-}
-
-.bloque {
-  margin-block: 2rem;
-  padding: 1.25rem;
-  border-radius: 0.5rem;
-  border: 1px solid var(--borde);
-  background: var(--superficie);
-}
-
-.bloque h2 {
-  margin-top: 0;
-}
-
-.bloque label {
-  display: grid;
-  gap: 0.25rem;
-  margin-bottom: 0.75rem;
+  color: var(--acento);
   font-weight: 600;
 }
 
-input:not([type="search"]),
-select,
-textarea {
-  width: 100%;
-  padding: 0.5rem 0.75rem;
-  font: inherit;
-  color: var(--texto);
-  background: var(--superficie);
-  border: 1px solid var(--borde);
-  border-radius: 0.5rem;
+.boton-principal {
+  margin-top: 1rem;
 }
 
-textarea {
-  min-height: 6rem;
-  resize: vertical;
-}
-
-.lista {
-  grid-column: 1 / -1;
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(16rem, 1fr));
-  gap: 1rem;
-  list-style: none;
-  margin: 0;
+.volver {
+  background: none;
+  color: var(--acento);
   padding: 0;
+  margin-bottom: 1rem;
+}
+
+.ver {
+  margin-top: 0.5rem;
+  width: 100%;
+  background: var(--foco);
+}
+
+.detalle {
+  max-width: 48rem;
+  margin: 1rem auto;
+  padding: 2rem;
+  border-radius: 0.75rem;
+  border: 1px solid var(--borde);
+  background: var(--superficie);
+}
+
+.etiqueta {
+  margin: 0;
+  font-size: 0.875rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--acento);
+}
+
+.datos {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(12rem, 1fr));
+  gap: 1rem;
+  padding: 1rem;
+  border-radius: 0.5rem;
+  background: var(--fondo);
+}
+
+.datos div {
+  display: grid;
+  gap: 0.25rem;
+}
+
+.descripcion {
+  white-space: pre-line;
 }
