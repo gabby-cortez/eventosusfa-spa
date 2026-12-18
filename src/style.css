@@ -1,5 +1,246 @@
-/* Navegación, botones y página de detalle */
+/* Valores comunes del sitio */
+:root {
+  color-scheme: light;
+  --texto: #2a1a24;
+  --texto-suave: #6b4a5c;
+  --fondo: #fdf2f7;
+  --superficie: #ffffff;
+  --acento: #be185d;
+  --foco: #7e22ce;
+  --borde: #f3cfe0;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  line-height: 1.6;
+  color: var(--texto);
+  background: var(--fondo);
+}
+
+/* El ancho incluye borde y padding */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+/* Columna centrada con ancho máximo para que las líneas no sean muy largas */
+body {
+  max-width: 64rem;
+  margin: 0 auto;
+  padding: 1rem;
+}
+
+/* Las palabras largas se cortan antes de provocar scroll horizontal */
+h1, h2, h3, p, dd {
+  overflow-wrap: anywhere;
+}
+
+header {
+  padding-block: 0.5rem;
+}
+
+main {
+  margin-top: 1rem;
+}
+
+.marca {
+  margin: 0;
+  font-weight: 700;
+  font-size: 1.125rem;
+  color: var(--acento);
+  letter-spacing: 0.02em;
+}
+
+h1 {
+  font-size: 1.75rem;
+  line-height: 1.2;
+  margin-block: 1.5rem 0.5rem;
+}
+
+h2 {
+  font-size: 1.25rem;
+  margin-block: 1.5rem 0.75rem;
+}
+
+h3 {
+  font-size: 1.125rem;
+  margin-block: 0 0.25rem;
+}
+
+/* Menú: los enlaces bajan de línea si no caben */
+nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1rem;
+  padding: 0.75rem 1rem;
+  border-radius: 0.5rem;
+  background: var(--superficie);
+  border: 1px solid var(--borde);
+}
+
+a {
+  color: var(--acento);
+  text-underline-offset: 0.2em;
+}
+
+a:hover {
+  text-decoration-thickness: 2px;
+}
+
+nav a[aria-current="page"] {
+  font-weight: 700;
+  text-decoration: none;
+}
+
+/* Foco visible al navegar con Tab */
+a:focus-visible {
+  outline: 0.2rem solid var(--foco);
+  outline-offset: 0.2rem;
+  border-radius: 0.15rem;
+}
+
+/* Lista de eventos: una columna en celular */
+section {
+  display: grid;
+  gap: 1rem;
+}
+
+section > h2 {
+  margin-bottom: 0;
+}
+
+article {
+  padding: 1.25rem;
+  border-radius: 0.5rem;
+  background: var(--superficie);
+  border: 1px solid var(--borde);
+}
+
+article p {
+  margin-block: 0.25rem 0.75rem;
+}
+
+time {
+  font-weight: 600;
+  color: var(--texto-suave);
+}
+
+/* Datos del evento en la página de detalle */
+dl {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 0.25rem;
+  margin-block: 1rem;
+}
+
+dt {
+  font-weight: 700;
+  color: var(--texto-suave);
+  font-size: 0.875rem;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+dd {
+  margin: 0 0 0.75rem;
+}
+
+/* Tablet: dos columnas de eventos y más espacio */
+@media (min-width: 48rem) {
+  body {
+    padding: 2rem;
+  }
+
+  h1 {
+    font-size: 2.25rem;
+  }
+
+  section {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  section > h2 {
+    grid-column: 1 / -1;
+  }
+
+  dl {
+    grid-template-columns: max-content 1fr;
+    gap: 0.5rem 1.5rem;
+  }
+
+  dd {
+    margin: 0;
+  }
+
+  article section {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Escritorio: tres columnas */
+@media (min-width: 64rem) {
+  section {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  article section {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Buscador del catálogo */
+form[role="search"] {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+  margin-block: 1rem;
+}
+
+form[role="search"] label {
+  font-weight: 600;
+  width: 100%;
+}
+
+input[type="search"] {
+  flex: 1 1 12rem;
+  min-width: 0;
+  padding: 0.5rem 0.75rem;
+  font: inherit;
+  border: 1px solid var(--borde);
+  border-radius: 0.5rem;
+  background: var(--superficie);
+}
+
+button {
+  padding: 0.5rem 1rem;
+  font: inherit;
+  font-weight: 600;
+  color: #ffffff;
+  background: var(--acento);
+  border: 0;
+  border-radius: 0.5rem;
+  cursor: pointer;
+}
+
+input:focus-visible,
+button:focus-visible {
+  outline: 0.2rem solid var(--foco);
+  outline-offset: 0.2rem;
+}
+
+/* Ajustes para la SPA */
+.encabezado {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem 1rem;
+  margin-bottom: 1rem;
+}
+
 .encabezado nav {
+  padding: 0;
+  border: 0;
+  background: none;
   display: flex;
   gap: 1rem;
 }
@@ -11,8 +252,75 @@
   font-weight: 600;
 }
 
+.inicio {
+  text-align: center;
+  padding: 2rem 1rem;
+  margin-block: 1rem 2rem;
+  border-radius: 0.75rem;
+  border: 1px solid var(--borde);
+  background: linear-gradient(135deg, #fbcfe8, #ede9fe);
+}
+
+.inicio h1 {
+  margin-top: 0;
+}
+
+.inicio p {
+  margin-bottom: 0;
+  font-size: 1.125rem;
+  color: var(--texto-suave);
+}
+
 .boton-principal {
   margin-top: 1rem;
+}
+
+.bloque {
+  margin-block: 2rem;
+  padding: 1.25rem;
+  border-radius: 0.5rem;
+  border: 1px solid var(--borde);
+  background: var(--superficie);
+}
+
+.bloque label {
+  display: grid;
+  gap: 0.25rem;
+  margin-bottom: 0.75rem;
+  font-weight: 600;
+}
+
+input:not([type="search"]),
+select,
+textarea {
+  width: 100%;
+  padding: 0.5rem 0.75rem;
+  font: inherit;
+  color: var(--texto);
+  background: var(--superficie);
+  border: 1px solid var(--borde);
+  border-radius: 0.5rem;
+}
+
+textarea {
+  min-height: 6rem;
+  resize: vertical;
+}
+
+.lista {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(16rem, 1fr));
+  gap: 1rem;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.ver {
+  margin-top: 0.5rem;
+  width: 100%;
+  background: var(--foco);
 }
 
 .volver {
@@ -20,12 +328,6 @@
   color: var(--acento);
   padding: 0;
   margin-bottom: 1rem;
-}
-
-.ver {
-  margin-top: 0.5rem;
-  width: 100%;
-  background: var(--foco);
 }
 
 .detalle {
