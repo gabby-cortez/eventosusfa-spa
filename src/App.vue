@@ -37,16 +37,35 @@ onMounted(loadEvents);
 </script>
 
 <template>
+  <header class="encabezado">
+    <p class="marca">EventosUSFA</p>
+    <nav aria-label="Principal">
+      <a href="#eventos">Próximos eventos</a>
+      <a href="#registrar">Registrar evento</a>
+    </nav>
+  </header>
+
   <main>
-    <h1>Próximos eventos</h1>
-    <EventForm :event="editing" @saved="finishSave" @cancel="stopEditing" />
-    <p v-if="loading" role="status">Cargando eventos…</p>
-    <p v-else-if="error" role="alert">{{ error }}</p>
-    <p v-else-if="events.length === 0">No hay eventos publicados.</p>
-    <ul v-else>
-      <li v-for="event in events" :key="event.id">
-        <EventCard :event="event" @edit="startEditing" />
-      </li>
-    </ul>
+    <div class="inicio">
+      <h1>Próximos eventos</h1>
+      <p>Descubre las actividades de la USFA y regístralas en un solo lugar.</p>
+    </div>
+
+    <div id="registrar" class="bloque">
+      <h2>{{ editing ? 'Editar evento' : 'Registrar evento' }}</h2>
+      <EventForm :event="editing" @saved="finishSave" @cancel="stopEditing" />
+    </div>
+
+    <section id="eventos">
+      <h2>Eventos publicados</h2>
+      <p v-if="loading" role="status">Cargando eventos…</p>
+      <p v-else-if="error" role="alert">{{ error }}</p>
+      <p v-else-if="events.length === 0">No hay eventos publicados.</p>
+      <ul v-else class="lista">
+        <li v-for="event in events" :key="event.id">
+          <EventCard :event="event" @edit="startEditing" />
+        </li>
+      </ul>
+    </section>
   </main>
 </template>
