@@ -1,103 +1,73 @@
 <script setup>
-import { reactive, ref, watch } from 'vue';
-import { createEvent, updateEvent } from '../services/eventsApi.js';
+import { onMounted, ref } from 'vue';
+import EventCard from './components/EventCard.vue';
+import EventForm from './components/EventForm.vue';
+import { getEvents } from './services/eventsApi.js';
 
-const props = defineProps({
-  event: { type: Object, default: null },
-});
-const emit = defineEmits(['saved', 'cancel']);
+const events = ref([]);
+const loading = ref(true);
+const error = ref('');
+const editing = ref(null);
+const vista = ref('inicio');
+const seleccionado = ref(null);
 
-const emptyForm = {
-  title: '',
-  description: '',
-  starts_at: '',
-  venue: '',
-  capacity: 30,
-  status: 'published',
-};
-
-const form = reactive({ ...emptyForm });
-const errors = ref({});
-const formError = ref('');
-const success = ref('');
-const saving = ref(false);
-
-// Carga los datos del evento seleccionado, o limpia el formulario si no hay ninguno.
-function fillForm(event) {
-  if (!event) {
-    Object.assign(form, emptyForm);
-    return;
-  }
-  Object.assign(form, {
-    title: event.title,
-    description: event.description,
-    starts_at: event.starts_at.slice(0, 16),
-    venue: event.venue,
-    capacity: event.capacity,
-    status: event.status,
-  });
-}
-
-watch(() => props.event, fillForm, { immediate: true });
-
-function estaVacio(valor) {
-  return !String(valor ?? '').trim();
-}
-
-// Revisa los campos obligatorios antes de enviar y muestra un aviso debajo de cada uno.
-function validar() {
-  const nuevosErrores = {};
-
-  if (estaVacio(form.title)) {
-    nuevosErrores.title = ['El nombre del evento es obligatorio.'];
-  }
-  if (estaVacio(form.starts_at)) {
-    nuevosErrores.starts_at = ['Elige la fecha y hora del evento.'];
-  }
-  if (estaVacio(form.venue)) {
-    nuevosErrores.venue = ['El lugar es obligatorio.'];
-  }
-  if (!form.capacity || form.capacity < 1) {
-    nuevosErrores.capacity = ['La capacidad debe ser de al menos 1 persona.'];
-  }
-
-  errors.value = nuevosErrores;
-  return Object.keys(nuevosErrores).length === 0;
-}
-
-async function submit() {
-  formError.value = '';
-  success.value = '';
-
-  if (!validar()) {
-    formError.value = 'Revisa los campos marcados en rojo antes de guardar.';
-    return;
-  }
-
-  saving.value = true;
-  errors.value = {};
+async function loadEvents() {
   try {
-    if (props.event) {
-      await updateEvent(props.event.id, { ...form });
-      success.value = 'Evento actualizado correctamente.';
-    } else {
-      await createEvent({ ...form });
-      success.value = 'Evento guardado correctamente.';
-      Object.assign(form, emptyForm);
-    }
-    emit('saved');
+    events.value = await getEvents();
+    error.value = '';
   } catch (cause) {
-    // Con 422 se conservan los datos para que la persona los corrija.
-    if (cause.status === 422) {
-      errors.value = cause.errors;
-    } else {
-      formError.value = cause.message;
-    }
+    error.value = `No se pudieron cargar los eventos. ${cause.message}`;
   } finally {
-    saving.value = false;
+    loading.value = false;
   }
 }
+
+function irAInicio() {
+  editing.value = null;
+  seleccionado.value = null;
+  vista.value = 'inicio';
+}
+
+function mostrarRegistro() {
+  editing.value = null;
+  vista.value = 'registrar';
+}
+
+function startEditing(event) {
+  editing.value = event;
+  vista.value = 'registrar';
+}
+
+function verDetalle(event) {
+  seleccionado.value = event;
+  vista.value = 'detalle';
+}
+
+async function finishSave() {
+  await loadEvents();
+  irAInicio();
+}
+
+function formatearFecha(valor) {
+  return new Date(valor).toLocaleString('es-BO', { dateStyle: 'long', timeStyle: 'short' });
+}
+
+function estadoTexto(estado) {
+  return estado === 'published' ? 'Publicado' : estado;
+}
+
+onMounted(loadEvents);
 </script>
+
+<template>
+  <header class="encabezado">
+    <p class="marca">EventosUSFA</p>
+    <nav aria-label="Principal">
+      <button type="button" class="enlace" @click="irAInicio">Próximos eventos</button>
+      <button type="button" class="enlace" @click="mostrarRegistro">Agregar evento</button>
+    </nav>
+  </header>
+
   <main>
     <template v-if="vista === 'inicio'">
       <div class="inicio">
