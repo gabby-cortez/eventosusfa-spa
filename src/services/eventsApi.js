@@ -1,4 +1,4 @@
-const endpoint = 'http://127.0.0.1:8000/api/events';
+const endpoint = `${import.meta.env.VITE_API_URL || 'http://127.0.0.1:8000/api'}/events`;
 
 async function sendEvent(url, options) {
   const response = await fetch(url, {
